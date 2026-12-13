@@ -24,6 +24,15 @@ Hermes 负责派活、审批、收结果；dsh 用自己的 agent 循环动手�
 
 ## 安装
 
+用 Hermes 插件安装器（推荐）：
+
+```bash
+hermes plugins install 147ml/dsh-worker-for-hermes
+# 锁定提交时加：--ref <40 位 commit sha>
+```
+
+或手动安装：
+
 1. 把本目录放到 `$HERMES_HOME/plugins/dsh-worker`。
 2. 在 Hermes config 中启用插件并允许注入：
 
@@ -52,6 +61,12 @@ plugins:
 | `DEFAULT_TIMEOUT` / `MAX_TIMEOUT` | 任务默认 / 最大超时（秒） | 86400 |
 | `MAX_CONCURRENT` | 同时运行的 dsh 进程上限 | 3 |
 | `REASONING_EFFORT` | 每个会话显式设置的思考档位 | `max` |
+
+插件配置（`plugins.entries.dsh-worker`）：
+
+| 键 | 说明 | 默认 |
+| --- | --- | --- |
+| `allow_gateway_injection` | 允许插件把任务结果注入回派发会话 | `false` |
 
 ## 工具
 

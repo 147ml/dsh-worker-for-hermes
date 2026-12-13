@@ -74,10 +74,13 @@ def _persist(task_id: str) -> None:
 
 
 def _capture_session_key() -> str:
-    """派发时捕获来源会话（后台线程里 ContextVar 不可靠，必须现在记下来）。"""
+    """派发时捕获来源会话（后台线程里 ContextVar 不可靠，必须现在记下来）。
+
+    走插件公开 API：gateway.session_context.get_session_env（见 hermes_cli/data/plugin_api.json）。
+    """
     try:
-        from gateway.session_context import bound_session_key
-        key = bound_session_key() or ""
+        from gateway.session_context import get_session_env
+        key = get_session_env("HERMES_SESSION_KEY", "") or ""
         if key:
             return str(key)
     except Exception:
