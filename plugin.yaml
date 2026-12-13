@@ -1,0 +1,5 @@
+name: dsh-worker
+version: 2.0.0
+description: "把编程任务派给 DeepSeek Harness（dsh）异构子代理执行；受管会话、取消、严格验收、完成通知。"
+author: 147ml
+kind: standalone
